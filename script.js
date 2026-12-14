@@ -38,7 +38,6 @@ const formationPresets = {
     "3-5-2": { defenders: 3, midfielders: 5, forwards: 2 },
     "3-4-3": { defenders: 3, midfielders: 4, forwards: 3 },
     "5-3-2": { defenders: 5, midfielders: 3, forwards: 2 },
-    "2-2-3-1": { defenders: 3, midfielders: 4, forwards: 2 }
 };
 
 function createFormationSlots(preset) {
