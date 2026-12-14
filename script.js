@@ -3,10 +3,9 @@ const SUPABASE_URL =
 
 const SUPABASE_ANON_KEY = "sb_publishable_cuNuikGdcxpNqeIYOtSUXw_39hOEw5a";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-);
+const supabaseClient = window.supabase?.createClient
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
 const players = [
     { name: "Marcus Vance", number: 1, position: "Goalkeeper" },
     { name: "Theo Grant", number: 13, position: "Goalkeeper" },
@@ -158,6 +157,11 @@ if (membershipForm) {
         };
 
         const message = document.getElementById("message");
+
+        if (!supabaseClient) {
+            message.textContent = "Registration service is unavailable. Please try again later.";
+            return;
+        }
 
         message.textContent = "Submitting your registration...";
 
