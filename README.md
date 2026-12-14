@@ -1,42 +1,32 @@
-⚽ Apex FC – Football Club Website
+# ⚽ Apex FC — Pride and Glory
 
-Project Overview
+A responsive football-club website with Home, Squad, Fixtures, Results and Membership pages.
 
-Apex FC is a football club website developed to connect the club with its supporters by providing information about the team, players, fixtures, match results and membership registration.
+## Pages
+- `index.html` — club homepage
+- `Squad.html` — first-team roster, position filter and lineup builder
+- `player.html?name=...` — player profile (opened from Squad)
+- `Fixtures.html` — upcoming fixtures
+- `results.html` — recent results
+- `Membership.html` — membership interest registration
 
-Project Objectives
+## Run locally
+This is a static website. Open the repository in VS Code and use the Live Server extension, or run any static HTTP server from the repository root. You can also open `index.html` directly for a basic preview.
 
-- Create an online presence for the football club.
-- Showcase the club's squad.
-- Display upcoming fixtures and previous match results.
-- Allow supporters to register for club membership.
-- Provide a simple and user-friendly website.
+The optional Express server (`npm start`) is a separate legacy JSON-file demo. Its `db.json` storage is local and is **not suitable for production/serverless deployment**. The public membership form writes directly to Supabase instead.
 
-Key Features
+## Membership setup (required)
+1. Open the Supabase project configured in `script.js`.
+2. Open **SQL Editor** and run `supabase/schema.sql`.
+3. Confirm the project allows the publishable/anon client key to insert into `public.memberships` under the included Row Level Security policy.
+4. Submit a test registration using a real email address you control.
 
-- Home: Introduction to Apex FC.
-- Squad: Information about the club's players.
-- Fixtures: Upcoming football matches.
-- Results: Previous match results and scores.
-- Membership: A form for supporters to register.
+The browser key in `script.js` is a Supabase publishable key and is intended for client-side use. Never put a Supabase `service_role` key in browser code or commit it to GitHub.
 
-Technologies Used
+## Validation
+Run `npm test` to check JavaScript syntax for the Express server and browser script. This does not replace browser testing or a live Supabase submission test.
 
-- HTML5 – Website structure.
-- CSS3 – Website styling and layout.
-- JavaScript – Interactive features and form validation.
+## Deployment
+The static pages can be deployed to a static host (for example, Vercel) with the repository root as the output directory. Do not deploy the JSON-file Express membership API as a serverless persistence solution.
 
-How to Run the Project
-
-1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open "index.html" in your browser.
-4. Alternatively, use the Live Server extension to preview the website.
-
-Project Information
-
-- Project Name: Apex FC
-- Project Type: Football Club Website
-- Project Category: Front-End Web Development
-
-Apex FC – Pride and Glory! ⚽
+Apex FC — One club. One city. One ambition. ⚽
