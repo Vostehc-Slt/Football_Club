@@ -81,7 +81,7 @@ if (playerCards && positionFilter && formation && formationSelect && lineupStatu
         const assignedPlayers = new Set(Object.values(assignments).filter(Boolean));
         const visiblePlayers = players.filter(player => positionFilter.value === "all" || player.position === positionFilter.value);
         playerCards.innerHTML = visiblePlayers.map(player => {
-            const profileUrl = `player.html?name=${encodeURIComponent(player.name)}`;
+            const profileUrl = `players.html?name=${encodeURIComponent(player.name)}`;
             return `<a class="player-card-link" href="${profileUrl}"><article class="player-card"><img class="player-portrait" src="${jerseyImage(player)}" alt="${player.position} jersey back for ${player.name}, number ${player.number}"><div class="player-info"><span class="player-number">SQUAD NO. ${player.number}</span><strong>${player.name}</strong><span class="player-role">${player.position}${assignedPlayers.has(player.name) ? " · In lineup" : ""}</span></div></article></a>`;
         }).join("");
     }
